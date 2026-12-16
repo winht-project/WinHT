@@ -5,6 +5,7 @@
 
 To install:
 
-Download the zip, 
-navigate to ./kde/
+Download the zip, navigate to ./kde/ and run
+```bash
 bash install.sh
+```
