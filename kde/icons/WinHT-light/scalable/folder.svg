@@ -1,0 +1,2 @@
+<!-- Made by tools/make-kde-icons.py. Do not edit. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#ffc83d"/></linearGradient></defs><path fill="#e8a317" d="M1 3.6C1 2.7 1.7 2 2.6 2h3.2c.4 0 .8.2 1.1 .5L8 3.7h5.4c.9 0 1.6 .7 1.6 1.6V8H1z"/><rect x="1" y="4.7" width="14" height="9.3" rx="1.4" fill="url(#a)"/></svg>

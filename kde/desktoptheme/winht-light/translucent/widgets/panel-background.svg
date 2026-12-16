@@ -1,0 +1,35 @@
+<!-- Made by tools/make-kde-theme.py from WinHT's CSS. Do not edit. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="96" viewBox="0 0 36 96">
+<g transform="translate(0 20)">
+<g id="topleft"><rect x="0" y="0" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M0 0H8V4H0z"/><path fill="#000000" fill-opacity="0.2" d="M0 0H8V1H0z"/><path fill="#000000" fill-opacity="0.06" d="M0 1H8V2H0z"/></g>
+<g id="top"><rect x="8" y="0" width="20" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M8 0H28V4H8z"/><path fill="#000000" fill-opacity="0.2" d="M8 0H28V1H8z"/><path fill="#000000" fill-opacity="0.06" d="M8 1H28V2H8z"/></g>
+<g id="topright"><rect x="28" y="0" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M28 0H36V4H28z"/><path fill="#000000" fill-opacity="0.2" d="M28 0H36V1H28z"/><path fill="#000000" fill-opacity="0.06" d="M28 1H36V2H28z"/></g>
+<g id="left"><rect x="0" y="4" width="8" height="20" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M0 4H8V24H0z"/></g>
+<g id="center"><rect x="8" y="4" width="20" height="20" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M8 4H28V24H8z"/></g>
+<g id="right"><rect x="28" y="4" width="8" height="20" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M28 4H36V24H28z"/></g>
+<g id="bottomleft"><rect x="0" y="24" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M0 24H8V28H0z"/></g>
+<g id="bottom"><rect x="8" y="24" width="20" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M8 24H28V28H8z"/></g>
+<g id="bottomright"><rect x="28" y="24" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M28 24H36V28H28z"/></g>
+<rect id="hint-stretch-borders" x="0" y="-10" width="4" height="4" opacity="0"/>
+<rect id="hint-left-margin" x="0" y="-10" width="4" height="4" opacity="0"/>
+<rect id="hint-top-margin" x="0" y="-10" width="4" height="4" opacity="0"/>
+<rect id="hint-right-margin" x="0" y="-10" width="4" height="4" opacity="0"/>
+<rect id="hint-bottom-margin" x="0" y="-10" width="4" height="4" opacity="0"/>
+</g>
+<g transform="translate(0 68)">
+<g id="thick-topleft"><rect x="0" y="0" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M0 0H8V4H0z"/><path fill="#000000" fill-opacity="0.2" d="M0 0H8V1H0z"/><path fill="#000000" fill-opacity="0.06" d="M0 1H8V2H0z"/></g>
+<g id="thick-top"><rect x="8" y="0" width="20" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M8 0H28V4H8z"/><path fill="#000000" fill-opacity="0.2" d="M8 0H28V1H8z"/><path fill="#000000" fill-opacity="0.06" d="M8 1H28V2H8z"/></g>
+<g id="thick-topright"><rect x="28" y="0" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M28 0H36V4H28z"/><path fill="#000000" fill-opacity="0.2" d="M28 0H36V1H28z"/><path fill="#000000" fill-opacity="0.06" d="M28 1H36V2H28z"/></g>
+<g id="thick-left"><rect x="0" y="4" width="8" height="20" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M0 4H8V24H0z"/></g>
+<g id="thick-center"><rect x="8" y="4" width="20" height="20" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M8 4H28V24H8z"/></g>
+<g id="thick-right"><rect x="28" y="4" width="8" height="20" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M28 4H36V24H28z"/></g>
+<g id="thick-bottomleft"><rect x="0" y="24" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M0 24H8V28H0z"/></g>
+<g id="thick-bottom"><rect x="8" y="24" width="20" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M8 24H28V28H8z"/></g>
+<g id="thick-bottomright"><rect x="28" y="24" width="8" height="4" fill="#000" fill-opacity="0"/><path fill="#f1f1f1" fill-opacity="0.8" d="M28 24H36V28H28z"/></g>
+<rect id="thick-hint-stretch-borders" x="0" y="-10" width="4" height="4" opacity="0"/>
+<rect id="thick-hint-left-margin" x="0" y="-10" width="8" height="4" opacity="0"/>
+<rect id="thick-hint-top-margin" x="0" y="-10" width="4" height="4" opacity="0"/>
+<rect id="thick-hint-right-margin" x="0" y="-10" width="8" height="4" opacity="0"/>
+<rect id="thick-hint-bottom-margin" x="0" y="-10" width="4" height="4" opacity="0"/>
+</g>
+</svg>

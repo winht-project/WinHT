@@ -1,0 +1,10 @@
+{
+    "input-type": "css",
+    "name": "WinHT",
+    "description": "Windows 11 buttons and menus from WinHT. Follows the colour scheme.",
+    "version": "0.1",
+    "url": "https://github.com/winht-project/WinHT",
+    "authors": [
+        "winht-project"
+    ]
+}

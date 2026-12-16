@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=WinHT
+Description=A sign-in screen in the style of Windows 11, from the WinHT theme
+Author=winht-project
+Type=sddm-theme
+Version=0.1
+Website=https://github.com/winht-project/WinHT
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=winht
+Theme-API=2.0
+QtVersion=6

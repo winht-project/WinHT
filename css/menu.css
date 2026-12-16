@@ -1,0 +1,81 @@
+/*
+ * Menus, measured from Windows 11's window menu at 100%: 22px rows, a 9px
+ * separator block, 5px of padding beside the highlight, 4px corners, and
+ * 12px Segoe UI. Colours are in desktop.css.
+ */
+.menu {
+  position: absolute;
+  z-index: 100000;
+  top: 0;
+  left: 0;
+  min-width: 160px;
+  padding: 2px 5px;
+  border: 1px solid var(--menu-border);
+  border-radius: 4px;
+  outline: 0;
+  background: var(--menu-background);
+  box-shadow: var(--menu-shadow);
+  color: var(--menu-text);
+  font: 12px/20px "Segoe UI", system-ui, sans-serif;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  /* The label starts 32px into the highlight; the glyph sits in that space. */
+  padding: 0 20px 2px 32px;
+  position: relative;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.menu-item.highlighted:not(.disabled) {
+  background: var(--menu-hover);
+}
+
+.menu-item.disabled {
+  color: var(--menu-text-disabled);
+}
+
+.menu-item.bold {
+  font-weight: 700;
+}
+
+.menu-item svg {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: 9px;
+  height: 9px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.menu-item:not(.disabled) svg {
+  color: var(--menu-glyph);
+}
+
+.menu-label {
+  flex: 1;
+}
+
+.menu-accelerator {
+  margin-left: 35px;
+}
+
+/* Windows underlines access keys only when a menu is opened from the keyboard. */
+.menu u {
+  text-decoration: none;
+}
+
+.menu.keyboard u {
+  text-decoration: underline;
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 4px 3px;
+  background: var(--menu-separator);
+}

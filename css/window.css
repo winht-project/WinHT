@@ -1,0 +1,258 @@
+/*
+ * Sizes were measured from the reference screenshots: the caption button
+ * close-ups (enlarged 5.33x) and the Registry Editor title bar (1.892x). The
+ * icon's left edge is from the button reference window (100%).
+ * Colours are in the theme, in desktop.css.
+ */
+:root {
+  --window-border-width: 1px;
+  --window-radius: 8px;
+
+  /* 31px in total with the window's top border. */
+  --titlebar-height: 30px;
+
+  /*
+   * Offsets are inside the border, so each is 1px less than when measured from
+   * the window's outer edge. The 16px icon and text line sit 1px above centre.
+   */
+  --titlebar-item-top: 6px;
+  --titlebar-icon-left: 8px;
+  --titlebar-icon-gap: 5px;
+
+  --caption-button-width: 46px;
+
+  --resize-edge: 6px;
+  --resize-corner: 12px;
+}
+
+.window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--window-radius);
+  box-shadow: var(--window-shadow);
+}
+
+.window.active {
+  box-shadow: var(--window-shadow-active);
+}
+
+.window.minimized {
+  display: none;
+}
+
+/* Clips the contents to the rounded corners; the resize handles sit outside. */
+.window-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: var(--window-border-width) solid var(--window-border-color);
+  border-radius: inherit;
+  /*
+   * No background: the title bar and content paint their own. One here would
+   * show through the smoothed corner of the hovered close button, and behind
+   * the translucent border.
+   */
+}
+
+.window.maximized {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.window.maximized .window-frame {
+  border: 0;
+}
+
+/* Title bar */
+
+.titlebar {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  height: var(--titlebar-height);
+  background: var(--titlebar-background);
+  color: var(--titlebar-text);
+  touch-action: none;
+}
+
+.window-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: var(--titlebar-item-top) var(--titlebar-icon-gap) 0 var(--titlebar-icon-left);
+}
+
+.window-title {
+  flex: 1;
+  min-width: 0;
+  margin-top: var(--titlebar-item-top);
+  padding-right: 8px;
+  overflow: hidden;
+  font: 12px/16px "Segoe UI", system-ui, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window:not(.active) .titlebar {
+  color: var(--titlebar-text-inactive);
+}
+
+.caption-buttons {
+  display: flex;
+  flex: none;
+  height: 100%;
+}
+
+.caption-button {
+  display: grid;
+  place-items: center;
+  width: var(--caption-button-width);
+  height: 100%;
+  /* Lifts the glyph 1px above centre, in line with the icon and text. */
+  padding: 0 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.caption-button svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.caption-button:hover:enabled {
+  background: var(--caption-hover);
+}
+
+.caption-button:active:enabled {
+  background: var(--caption-pressed);
+}
+
+.caption-button:disabled {
+  color: var(--text-disabled);
+}
+
+.caption-button.close:hover {
+  background: var(--caption-close-hover);
+  color: var(--caption-close-glyph);
+}
+
+.caption-button.close:active {
+  background: var(--caption-close-pressed);
+  color: var(--caption-close-glyph);
+}
+
+.caption-button:focus-visible {
+  outline: 2px solid var(--caption-focus);
+  outline-offset: -2px;
+}
+
+.caption-button .restore-glyph,
+.window.maximized .maximize-glyph {
+  display: none;
+}
+
+.window.maximized .restore-glyph {
+  display: block;
+}
+
+.window-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--window-background);
+  color: var(--text-primary);
+  /* Windows 11 body text. */
+  font: 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Resize handles */
+
+.resize-handle {
+  position: absolute;
+  touch-action: none;
+}
+
+.window.maximized .resize-handle {
+  display: none;
+}
+
+/* They sit just outside the border, so they never cover the caption buttons. */
+.resize-handle.n,
+.resize-handle.s {
+  right: 0;
+  left: 0;
+  height: var(--resize-edge);
+  cursor: url("../assets/cursors/resize-ns.png") 5 12, ns-resize;
+  cursor: image-set(
+    url("../assets/cursors/resize-ns.png") 1x,
+    url("../assets/cursors/resize-ns@2x.png") 2x,
+    url("../assets/cursors/resize-ns@3x.png") 3x
+  ) 5 12, ns-resize;
+}
+
+.resize-handle.e,
+.resize-handle.w {
+  top: 0;
+  bottom: 0;
+  width: var(--resize-edge);
+  cursor: url("../assets/cursors/resize-ew.png") 12 5, ew-resize;
+  cursor: image-set(
+    url("../assets/cursors/resize-ew.png") 1x,
+    url("../assets/cursors/resize-ew@2x.png") 2x,
+    url("../assets/cursors/resize-ew@3x.png") 3x
+  ) 12 5, ew-resize;
+}
+
+.resize-handle.n { bottom: calc(100% - 1px); }
+.resize-handle.s { top: calc(100% - 1px); }
+.resize-handle.e { left: calc(100% - 1px); }
+.resize-handle.w { right: calc(100% - 1px); }
+
+.resize-handle.ne,
+.resize-handle.nw,
+.resize-handle.se,
+.resize-handle.sw {
+  z-index: -1;
+  width: calc(var(--resize-corner) + var(--resize-edge));
+  height: calc(var(--resize-corner) + var(--resize-edge));
+}
+
+.resize-handle.ne,
+.resize-handle.nw { top: calc(-1 * var(--resize-edge)); }
+.resize-handle.se,
+.resize-handle.sw { bottom: calc(-1 * var(--resize-edge)); }
+.resize-handle.ne,
+.resize-handle.se { right: calc(-1 * var(--resize-edge)); }
+.resize-handle.nw,
+.resize-handle.sw { left: calc(-1 * var(--resize-edge)); }
+
+/*
+ * Windows-style cursors drawn by tools/make-cursors.js. The hotspots are the
+ * arrows' centres; keep them in step with that script.
+ */
+.resize-handle.ne,
+.resize-handle.sw {
+  cursor: url("../assets/cursors/resize-nesw.png") 8 8, nesw-resize;
+  cursor: image-set(
+    url("../assets/cursors/resize-nesw.png") 1x,
+    url("../assets/cursors/resize-nesw@2x.png") 2x,
+    url("../assets/cursors/resize-nesw@3x.png") 3x
+  ) 8 8, nesw-resize;
+}
+
+.resize-handle.nw,
+.resize-handle.se {
+  cursor: url("../assets/cursors/resize-nwse.png") 8 8, nwse-resize;
+  cursor: image-set(
+    url("../assets/cursors/resize-nwse.png") 1x,
+    url("../assets/cursors/resize-nwse@2x.png") 2x,
+    url("../assets/cursors/resize-nwse@3x.png") 3x
+  ) 8 8, nwse-resize;
+}

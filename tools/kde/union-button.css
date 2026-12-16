@@ -1,0 +1,168 @@
+/*
+ * Buttons, following css/controls.css. The colours are in colours.css.
+ * tools/make-kde-theme.py copies this file into kde/union/.
+ *
+ * Union's classic apps (QtWidgets) can't draw an outline, so they show focus
+ * with the border. Newer apps (QtQuick) give buttons a "display" attribute,
+ * which tells them apart here.
+ */
+button,
+roundbutton,
+delaybutton,
+combobox,
+toolbutton.raised {
+    border-radius: 4px;
+    border: 1px solid var(--winht-stroke);
+    border-top: 1px solid var(--winht-stroke-top);
+    border-bottom: 1px solid var(--winht-stroke-bottom);
+    background-color: var(--winht-fill);
+    box-shadow: none;
+    color: var(--winht-text);
+
+    &:hovered {
+        border: 1px solid var(--winht-stroke);
+        border-top: 1px solid var(--winht-stroke-top);
+        border-bottom: 1px solid var(--winht-stroke-bottom);
+        background-color: var(--winht-fill-hover);
+    }
+
+    &:visual-focus {
+        border: 2px solid var(--winht-focus);
+        outline: none;
+    }
+
+    &:pressed {
+        border: 1px solid var(--winht-stroke-flat);
+        background-color: var(--winht-fill-pressed);
+        color: var(--winht-text-pressed);
+    }
+
+    &:disabled {
+        border: 1px solid var(--winht-stroke-flat);
+        background-color: var(--winht-fill-disabled);
+        color: var(--winht-text-disabled);
+    }
+}
+
+/*
+ * 5px above the label, 6px below and 11px beside, plus the border. Each side is set on its own because
+ * Union 6.8 reads "padding: 6px 12px" the wrong way round.
+ */
+button {
+    padding-top: 6px;
+    padding-bottom: 7px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* Breeze's padding makes these taller than 32px. */
+combobox,
+toolbutton.raised {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+roundbutton {
+    border-radius: 16px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+/*
+ * Accent buttons: switched on, or the main button in a newer app's dialog.
+ * Classic apps mark every button in a dialog as a possible main button, so
+ * theirs stay standard.
+ */
+button:checked,
+button[display]:highlighted,
+roundbutton:checked,
+delaybutton:checked,
+toolbutton.raised:checked {
+    border: 1px solid var(--winht-accent-stroke);
+    border-bottom: 1px solid var(--winht-accent-stroke-bottom);
+    background-color: var(--winht-accent);
+    color: var(--winht-accent-text);
+
+    &:hovered {
+        border: 1px solid var(--winht-accent-hover-stroke);
+        border-bottom: 1px solid var(--winht-accent-hover-stroke-bottom);
+        background-color: var(--winht-accent-hover);
+    }
+
+    &:visual-focus {
+        border: 2px solid var(--winht-focus);
+    }
+
+    &:pressed {
+        border: 1px solid var(--winht-accent-pressed);
+        background-color: var(--winht-accent-pressed);
+        color: var(--winht-accent-text-pressed);
+    }
+
+    &:disabled {
+        border: 1px solid var(--winht-accent-disabled);
+        background-color: var(--winht-accent-disabled);
+        color: var(--winht-accent-text-disabled);
+    }
+}
+
+/*
+ * Newer apps can draw WinHT's focus ring around the button. Union has no
+ * outline-offset, so the 1px gap is the outline and the 2px ring is a solid
+ * shadow that shows from behind it.
+ */
+button[display]:visual-focus,
+roundbutton[display]:visual-focus,
+delaybutton[display]:visual-focus {
+    border: 1px solid var(--winht-stroke);
+    border-top: 1px solid var(--winht-stroke-top);
+    border-bottom: 1px solid var(--winht-stroke-bottom);
+    outline: 1px solid var(--winht-window);
+    box-shadow: 0px 0px 0.25px 3px var(--winht-focus);
+}
+
+button[display]:checked:visual-focus,
+button[display]:highlighted:visual-focus,
+roundbutton[display]:checked:visual-focus,
+delaybutton[display]:checked:visual-focus {
+    border: 1px solid var(--winht-accent-stroke);
+    border-bottom: 1px solid var(--winht-accent-stroke-bottom);
+    outline: 1px solid var(--winht-window);
+    box-shadow: 0px 0px 0.25px 3px var(--winht-focus);
+}
+
+/* Flat buttons, such as a toolbar's, only show when in use. */
+toolbutton,
+button.flat,
+roundbutton.flat,
+combobox.flat {
+    border-radius: 4px;
+    border: none;
+    background: none;
+    box-shadow: none;
+
+    &:hovered {
+        border: none;
+        background-color: var(--winht-flat-hover);
+    }
+
+    &:visual-focus {
+        border: 2px solid var(--winht-focus);
+        outline: none;
+    }
+
+    &:pressed {
+        border: none;
+        background-color: var(--winht-fill-pressed);
+    }
+
+    &:checked {
+        border: none;
+        background-color: var(--winht-flat-hover);
+    }
+
+    &:disabled {
+        border: none;
+        background: none;
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "winht-project" }],
+        "Category": "Application Launchers",
+        "Description": "Windows 11 style Start menu from WinHT",
+        "Icon": "winht-start",
+        "Id": "winht.start",
+        "Name": "WinHT Start",
+        "Version": "0.1",
+        "Website": "https://github.com/winht-project/WinHT"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

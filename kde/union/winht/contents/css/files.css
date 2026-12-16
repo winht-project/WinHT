@@ -1,0 +1,80 @@
+/*
+ * Lists, sidebars and column headings, measured from Windows 11's File Explorer
+ * in both themes. These reach every app, but Dolphin uses them most.
+ */
+
+/*
+ * A sidebar, or a list that isn't in use: grey, with the normal text colour.
+ * Dolphin's sidebar writes in that colour whatever the background is.
+ */
+itemviewitem.inside-list {
+    height: 24px;
+    padding: 2px 6px 2px 6px;
+    border-radius: 0px;
+    inset: 0px;
+
+    &.hover-enabled {
+        inset: 0px;
+        border-radius: 0px;
+    }
+
+    &:hovered {
+        border: none;
+        background-color: mix(var(--winht-window), var(--winht-text), 0.07);
+    }
+
+    &:highlighted {
+        border: 1px solid mix(var(--winht-window), var(--winht-text), 0.18);
+        background-color: mix(var(--winht-window), var(--winht-text), 0.11);
+        color: var(--winht-text);
+
+        &:active-focus {
+            border: none;
+            background-color: var(--winht-accent);
+            color: var(--winht-accent-text);
+        }
+    }
+}
+
+/*
+ * Files in Dolphin. Windows' selection is pale blue, but Dolphin writes selected
+ * names in the colour scheme's selected text colour, which needs the accent.
+ */
+graphicsview itemviewitem {
+    inset: 0px;
+    border: none;
+    border-radius: 0px;
+
+    &:hovered {
+        border: none;
+        background-color: mix(var(--winht-window), var(--winht-accent), 0.12);
+    }
+
+    &:highlighted {
+        border: none;
+        background-color: var(--winht-accent);
+
+        &:hovered {
+            background-color: var(--winht-accent-hover);
+        }
+    }
+}
+
+/* Column headings: plain, with a thin line between them and names on the left. */
+headerviewdelegate {
+    border: none;
+    border-right: 1px solid mix(var(--winht-window), var(--winht-text), 0.1);
+    background-color: custom-color("kcolorscheme", "active", "view", "background", "normal");
+    color: mix(var(--winht-window), var(--winht-text), 0.7);
+    text-alignment: content start center 1;
+
+    &:hovered {
+        background-color: mix(var(--winht-window), var(--winht-accent), 0.12);
+    }
+
+    /* Dolphin draws the space after the last heading as a disabled one. */
+    &:disabled {
+        border: none;
+        background-color: custom-color("kcolorscheme", "active", "view", "background", "normal");
+    }
+}

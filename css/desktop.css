@@ -1,0 +1,220 @@
+/*
+ * Every colour, in one place. The light theme is the default; the dark theme
+ * applies with data-theme="dark" on <html>, set by setTheme() in main.js.
+ *
+ * Measured at 100% scale from the reference script's windows (WPF Fluent theme,
+ * build 26300), active and inactive. Translucent values are Fluent's own; they
+ * reproduce the measured pixels on the window background, and stay correct on
+ * other surfaces. Text uses Fluent's values too: Notepad's save dialog
+ * (WinUI, so real Windows 11 rendering) draws them exactly, where WPF drew
+ * light-mode text lighter.
+ */
+:root {
+  color-scheme: light;
+
+  /* The wallpaper is the same in both themes. */
+  --desktop-background: #0d1d3d;
+
+  /* Window frame and title bar. The border is translucent over whatever is behind. */
+  --window-background: #f3f3f3;
+  --window-border-color: rgb(110 110 110 / 40%);
+  --window-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  --window-shadow-active: 0 12px 32px rgb(0 0 0 / 45%);
+  --titlebar-background: #f3f3f3;
+  --titlebar-text: #000;
+  --titlebar-text-inactive: #919191;
+
+  /*
+   * Caption buttons. Hover is measured; pressed keeps hover's ratio to it from
+   * an earlier close-up, and is not yet measured.
+   */
+  --caption-glyph: #000;
+  --caption-hover: rgb(0 0 0 / 4.1%);
+  --caption-pressed: rgb(0 0 0 / 2.9%);
+  --caption-close-hover: #bc2713;
+  --caption-close-pressed: #a3301f;
+  --caption-close-glyph: #fff;
+  --caption-focus: #000;
+
+  /* Text on the window background. */
+  --text-primary: rgb(0 0 0 / 89.4%);
+  --text-secondary: rgb(0 0 0 / 62%);
+  --text-disabled: rgb(0 0 0 / 36.1%);
+
+  /* Standard controls, such as buttons. The stroke is lighter on top in dark mode. */
+  --control-fill: rgb(255 255 255 / 70%);
+  --control-fill-hover: rgb(249 249 249 / 50%);
+  --control-fill-pressed: rgb(249 249 249 / 30%);
+  --control-fill-disabled: rgb(249 249 249 / 30%);
+  --control-stroke-top: rgb(0 0 0 / 5.9%);
+  --control-stroke: rgb(0 0 0 / 5.9%);
+  --control-stroke-bottom: rgb(0 0 0 / 16%);
+  --control-stroke-flat: rgb(0 0 0 / 5.9%);
+
+  /*
+   * Accent controls. The accent is the Windows accent colour, adjusted per
+   * theme. Unlike standard controls, their stroke is drawn over the fill.
+   */
+  --accent: #0067c0;
+  --accent-hover: color-mix(in srgb, var(--accent) 90%, transparent);
+  --accent-pressed: color-mix(in srgb, var(--accent) 80%, transparent);
+  --accent-disabled: #bfbfbf;
+  --accent-text: #fff;
+  --accent-text-pressed: color-mix(in srgb-linear, var(--accent-text) 70%, var(--accent));
+  --accent-text-disabled: #fff;
+  --accent-stroke: rgb(255 255 255 / 7.8%);
+  --accent-stroke-bottom: rgb(0 0 0 / 40%);
+
+  /* Keyboard focus: a 2px ring, 1px outside the control. */
+  --focus-ring: #3e3e3e;
+
+  /* Surfaces inside a window. */
+  --layer-fill: rgb(255 255 255 / 50%);
+  --card-fill: rgb(255 255 255 / 70%);
+  --card-stroke: rgb(0 0 0 / 5.9%);
+
+  /*
+   * Menus, such as a window's menu, measured from Windows' own window menu.
+   * The dark hover colour is an estimate; no dark menu was hovered.
+   */
+  --menu-background: #f9f9f9;
+  --menu-border: #e5e5e5;
+  --menu-shadow: 0 8px 16px rgb(0 0 0 / 14%);
+  --menu-text: #000;
+  --menu-text-disabled: #9f9f9f;
+  --menu-glyph: #1a1a1a;
+  --menu-hover: rgb(0 0 0 / 3.6%);
+  --menu-separator: #d7d7d7;
+
+  /*
+   * Taskbar. The dark background, border and indicator are measured; the
+   * rest, and all light values, are estimates until measured.
+   */
+  /* See-through: #f2f2f2 over white, #d9d9d9 over black. */
+  --taskbar-background: rgb(241 241 241 / 90%);
+  --taskbar-border: rgb(0 0 0 / 20%);
+  --taskbar-border-inner: rgb(0 0 0 / 6%);
+  --taskbar-text: #000;
+  --taskbar-start: #0067c0;
+  --taskbar-item-hover: rgb(255 255 255 / 50%);
+  --taskbar-item-active: rgb(255 255 255 / 50%);
+  --taskbar-item-pressed: rgb(255 255 255 / 30%);
+  --taskbar-item-stroke: rgb(0 0 0 / 4.5%);
+  --taskbar-item-stroke-top: transparent;
+  /* Drawn over the stroke, so the bottom edge totals about 8.4%. */
+  --taskbar-item-stroke-bottom: rgb(0 0 0 / 4%);
+  --taskbar-indicator: #868686;
+  --taskbar-indicator-active: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --window-background: #202020;
+  --titlebar-background: #202020;
+  --titlebar-text: #fff;
+  --titlebar-text-inactive: #797979;
+
+  --caption-glyph: #fff;
+  --caption-hover: rgb(255 255 255 / 5.8%);
+  --caption-pressed: rgb(255 255 255 / 4.1%);
+  --caption-focus: #fff;
+
+  --text-primary: #fff;
+  --text-secondary: rgb(255 255 255 / 77.3%);
+  --text-disabled: rgb(255 255 255 / 36.5%);
+
+  --control-fill: rgb(255 255 255 / 5.9%);
+  --control-fill-hover: rgb(255 255 255 / 8.2%);
+  --control-fill-pressed: rgb(255 255 255 / 3.1%);
+  --control-fill-disabled: rgb(255 255 255 / 4.3%);
+  --control-stroke-top: rgb(255 255 255 / 9.4%);
+  --control-stroke: rgb(255 255 255 / 7%);
+  --control-stroke-bottom: rgb(255 255 255 / 7%);
+  --control-stroke-flat: rgb(255 255 255 / 7%);
+
+  --accent: #4cc2ff;
+  --accent-disabled: #434343;
+  --accent-text: #000;
+  /* Measured: #2d6c8d on a pressed #4cc2ff button. Fluent publishes 50.2%, which is darker. */
+  --accent-text-pressed: rgb(0 0 0 / 33%);
+  --accent-text-disabled: #c6c6c6;
+  --accent-stroke: rgb(255 255 255 / 7.8%);
+  --accent-stroke-bottom: rgb(0 0 0 / 14%);
+
+  --focus-ring: #969696;
+
+  --layer-fill: rgb(58 58 58 / 30%);
+  --card-fill: rgb(255 255 255 / 5.1%);
+  --card-stroke: rgb(0 0 0 / 9.8%);
+
+  --menu-background: #2c2c2c;
+  --menu-border: #3e3e3e;
+  --menu-shadow: 0 8px 16px rgb(0 0 0 / 26%);
+  --menu-text: #fff;
+  --menu-text-disabled: #797979;
+  --menu-glyph: #fff;
+  --menu-hover: rgb(255 255 255 / 6%);
+  --menu-separator: #3e3e3e;
+
+  /* See-through: #2a2a2a over white, about #212121 over a dark wallpaper. */
+  --taskbar-background: rgb(34 34 34 / 96.5%);
+  --taskbar-border: rgb(255 255 255 / 15%);
+  --taskbar-border-inner: rgb(255 255 255 / 5%);
+  --taskbar-text: #fff;
+  --taskbar-start: #4cc2ff;
+  --taskbar-item-hover: rgb(255 255 255 / 6%);
+  --taskbar-item-active: rgb(255 255 255 / 6%);
+  --taskbar-item-pressed: rgb(255 255 255 / 4%);
+  /* Dark buttons have only a highlight along the top. */
+  --taskbar-item-stroke: transparent;
+  --taskbar-item-stroke-top: rgb(255 255 255 / 5%);
+  --taskbar-item-stroke-bottom: transparent;
+  --taskbar-indicator: #9a9a9a;
+  --taskbar-indicator-active: var(--accent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/*
+ * Our own pointer, drawn by tools/make-cursors.js at Windows' size. The hotspot
+ * is the tip.
+ * Buttons are listed because browsers give them their own cursor.
+ */
+html,
+button {
+  cursor: url("../assets/cursors/arrow.png") 1 1, default;
+  cursor: image-set(
+    url("../assets/cursors/arrow.png") 1x,
+    url("../assets/cursors/arrow@2x.png") 2x,
+    url("../assets/cursors/arrow@3x.png") 3x
+  ) 1 1, default;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--desktop-background);
+  color: var(--text-primary);
+  font: 12px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The desktop is the work area: a maximised window fills exactly this box. */
+#desktop {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}

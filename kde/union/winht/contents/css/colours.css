@@ -1,0 +1,39 @@
+/* Made by tools/make-kde-theme.py from WinHT's CSS. Do not edit. */
+:root {
+    --winht-window: custom-color("kcolorscheme", "active", "window", "background", "normal");
+    --winht-text: custom-color("kcolorscheme", "active", "window", "foreground", "text");
+    --winht-fill: custom-color("kcolorscheme", "active", "button", "background", "normal");
+    --winht-fill-hover: custom-color("kcolorscheme", "active", "button", "background", "alternate");
+    --winht-accent: custom-color("kcolorscheme", "active", "selection", "background", "normal");
+    --winht-accent-text: custom-color("kcolorscheme", "active", "selection", "foreground", "text");
+    --winht-view: custom-color("kcolorscheme", "active", "view", "background", "normal");
+    --winht-stroke-top: mix(mix(var(--winht-window), var(--winht-text), 0.1088), var(--winht-fill), 0.2935);
+    --winht-stroke: mix(var(--winht-window), var(--winht-text), 0.0681);
+    --winht-stroke-bottom: mix(mix(var(--winht-window), var(--winht-text), 0.0902), #000000, 0.0864);
+    --winht-stroke-flat: mix(var(--winht-window), var(--winht-text), 0.0681);
+    --winht-fill-pressed: mix(mix(var(--winht-window), var(--winht-text), 0.0118), var(--winht-fill), 0.4129);
+    --winht-fill-disabled: mix(var(--winht-window), var(--winht-fill-hover), 0.5345);
+    --winht-text-pressed: mix(mix(var(--winht-window), var(--winht-text), 0.7598), #ffffff, 0.0842);
+    --winht-text-disabled: mix(mix(var(--winht-window), var(--winht-text), 0.3951), #000000, 0.0053);
+    --winht-focus: mix(mix(var(--winht-window), var(--winht-text), 0.7432), #000000, 0.2414);
+    --winht-accent-hover: mix(var(--winht-window), var(--winht-accent), 0.9000);
+    --winht-accent-pressed: mix(var(--winht-window), var(--winht-accent), 0.8000);
+    --winht-accent-stroke: mix(var(--winht-accent), #ffffff, 0.0780);
+    --winht-accent-stroke-shade: mix(mix(var(--winht-window), var(--winht-text), 0.7319), #ffffff, 0.4029);
+    --winht-accent-text-shade: mix(mix(var(--winht-window), var(--winht-text), 0.8229), #000000, 0.3412);
+    --winht-accent-disabled: mix(mix(var(--winht-window), var(--winht-text), 0.1780), #000000, 0.0654);
+    --winht-accent-text-disabled: mix(var(--winht-accent-text), #ffffff, 0.7765);
+    --winht-flat-hover: mix(mix(var(--winht-window), var(--winht-text), 0.0604), var(--winht-fill), 0.2069);
+    --winht-menu-background: mix(var(--winht-text), var(--winht-view), 0.9931);
+    --winht-menu-border: mix(mix(var(--winht-window), var(--winht-text), 0.3468), var(--winht-fill), 0.7357);
+    --winht-menu-text-disabled: mix(mix(var(--winht-window), var(--winht-text), 0.4483), var(--winht-fill), 0.1262);
+    --winht-menu-hover: mix(mix(var(--winht-window), var(--winht-text), 0.0206), #ffffff, 0.0918);
+    --winht-menu-separator: mix(mix(var(--winht-window), var(--winht-text), 0.1392), var(--winht-fill), 0.0578);
+    --winht-field-focus: var(--winht-view);
+    --winht-field-stroke: mix(var(--winht-window), var(--winht-text), 0.0659);
+    --winht-menu-text: modify-color(var(--winht-text) multiply var(--winht-text));
+    --winht-accent-stroke-bottom: modify-color(var(--winht-accent) multiply var(--winht-accent-stroke-shade));
+    --winht-accent-hover-stroke: mix(var(--winht-accent-hover), #ffffff, 0.0780);
+    --winht-accent-hover-stroke-bottom: modify-color(var(--winht-accent-hover) multiply var(--winht-accent-stroke-shade));
+    --winht-accent-text-pressed: modify-color(modify-color(var(--winht-accent) multiply var(--winht-accent-text-shade)) add mix(var(--winht-accent-text), #000000, 0.1664));
+}

@@ -1,0 +1,72 @@
+/*
+ * Controls that go inside windows. Sizes follow the Fluent button (Notepad's
+ * save dialog and the reference script measure the same): 32px tall, 4px
+ * corners, 11px of padding beside the label. Colours are in desktop.css.
+ *
+ * data-preview="hover|pressed|focus" shows a state without the pointer or
+ * keyboard, for reference pages and tests.
+ */
+.button {
+  display: inline-block;
+  flex: none;
+  padding: 5px 11px 6px;
+  border: 1px solid;
+  border-color: var(--control-stroke-top) var(--control-stroke) var(--control-stroke-bottom);
+  border-radius: 4px;
+  outline: 0;
+  /* Standard buttons keep their stroke over the surface behind, not the fill. */
+  background: var(--control-fill) padding-box;
+  color: var(--text-primary);
+  font: 14px/19px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.button:hover:enabled,
+.button[data-preview="hover"] {
+  background-color: var(--control-fill-hover);
+}
+
+.button:active:enabled,
+.button[data-preview="pressed"] {
+  border-color: var(--control-stroke-flat);
+  background-color: var(--control-fill-pressed);
+  color: var(--text-secondary);
+}
+
+.button:disabled {
+  border-color: var(--control-stroke-flat);
+  background-color: var(--control-fill-disabled);
+  color: var(--text-disabled);
+}
+
+.button:focus-visible,
+.button[data-preview="focus"] {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* Accent buttons draw their stroke over the fill, as Windows 11 does. */
+.button.accent {
+  border-color: var(--accent-stroke) var(--accent-stroke) var(--accent-stroke-bottom);
+  background: var(--accent) border-box;
+  color: var(--accent-text);
+}
+
+.button.accent:hover:enabled,
+.button.accent[data-preview="hover"] {
+  background-color: var(--accent-hover);
+}
+
+.button.accent:active:enabled,
+.button.accent[data-preview="pressed"] {
+  border-color: transparent;
+  background-color: var(--accent-pressed);
+  color: var(--accent-text-pressed);
+}
+
+.button.accent:disabled {
+  border-color: transparent;
+  background-color: var(--accent-disabled);
+  color: var(--accent-text-disabled);
+}

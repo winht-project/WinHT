@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- Whose pinned apps to show. taskbar.js sets it to the KDE menu that this one replaces, to keep its favourites. -->
+    <entry name="favoritesClient" type="String"><default></default></entry>
+    <entry name="pinsReady" type="Bool"><default>false</default></entry>
+    <entry name="firstPins" type="StringList">
+      <default>preferred://browser,org.kde.dolphin.desktop,systemsettings.desktop,org.kde.discover.desktop,org.kde.konsole.desktop,org.kde.kwrite.desktop,org.kde.kcalc.desktop</default>
+    </entry>
+    <entry name="allByName" type="Bool">
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>

@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "winht-project"
+            }
+        ],
+        "Description": "Windows 11 taskbar from WinHT, light",
+        "Id": "winht-light",
+        "Name": "WinHT Light",
+        "Version": "0.1",
+        "Website": "https://github.com/winht-project/WinHT"
+    },
+    "X-Plasma-API": "6.0"
+}

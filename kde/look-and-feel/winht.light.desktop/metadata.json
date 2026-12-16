@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "winht-project"
+            }
+        ],
+        "Description": "Windows 11 look from WinHT, light",
+        "Id": "winht.light.desktop",
+        "Name": "WinHT Light",
+        "Version": "0.1",
+        "Website": "https://github.com/winht-project/WinHT"
+    },
+    "X-Plasma-APIVersion": "2"
+}

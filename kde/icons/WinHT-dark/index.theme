@@ -1,0 +1,33 @@
+[Icon Theme]
+Name=WinHT Dark
+Comment=Folders, places, apps and tray icons like Windows 11. The rest is Breeze.
+Inherits=breeze-dark,hicolor
+Example=folder
+Directories=scalable,status,apps
+FollowsColorScheme=true
+DesktopDefault=48
+ToolbarDefault=22
+SmallDefault=16
+PanelDefault=48
+DialogDefault=32
+
+[scalable]
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[status]
+Size=22
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Status
+
+[apps]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications

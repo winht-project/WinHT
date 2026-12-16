@@ -1,0 +1,11 @@
+/*
+ * WinHT's style for apps. Everything but buttons, menus, text boxes
+ * and lists is KDE's Breeze.
+ * tools/make-kde-theme.py copies this file into kde/union/.
+ */
+@import "/usr/share/union/styles/breeze/contents/css/style.css";
+@import "colours.css";
+@import "button.css";
+@import "menu.css";
+@import "field.css";
+@import "files.css";

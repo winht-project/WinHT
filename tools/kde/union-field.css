@@ -1,0 +1,33 @@
+/*
+ * Text boxes, measured from the search box in Windows 11's File Explorer. The box
+ * in use gets a 2px accent line underneath.
+ * tools/make-kde-theme.py copies this file into kde/union/.
+ */
+textfield,
+textarea,
+spinbox,
+searchfield {
+    border-radius: 4px;
+    border: 1px solid var(--winht-stroke);
+    background-color: var(--winht-fill);
+    color: var(--winht-text);
+
+    &:hovered {
+        border: 1px solid var(--winht-stroke);
+        background-color: var(--winht-fill-hover);
+    }
+
+    &:visual-focus,
+    &:active-focus {
+        outline: none;
+        border: 1px solid var(--winht-field-stroke);
+        border-bottom: 2px solid var(--winht-accent);
+        background-color: var(--winht-field-focus);
+    }
+
+    &:disabled {
+        border: 1px solid var(--winht-stroke-flat);
+        background-color: var(--winht-fill-disabled);
+        color: var(--winht-text-disabled);
+    }
+}

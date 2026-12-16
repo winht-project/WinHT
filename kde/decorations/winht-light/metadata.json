@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "winht-project"
+            }
+        ],
+        "Description": "Windows 11 title bars from WinHT, light",
+        "Id": "winht-light",
+        "Name": "WinHT Light",
+        "Version": "0.1",
+        "Website": "https://github.com/winht-project/WinHT"
+    }
+}

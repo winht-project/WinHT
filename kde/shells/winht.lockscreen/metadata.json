@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Authors": [{"Name": "winht-project"}],
+        "Description": "WinHT's lock screen. Everything else comes from Plasma's own desktop.",
+        "Id": "winht.lockscreen",
+        "Name": "WinHT lock screen",
+        "Version": "0.1",
+        "Website": "https://github.com/winht-project/WinHT"
+    },
+    "X-Plasma-APIVersion": "2"
+}
