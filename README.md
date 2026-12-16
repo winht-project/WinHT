@@ -9,3 +9,7 @@ Download the zip, navigate to ./kde/ and run
 ```bash
 bash install.sh
 ```
+
+# Requirements:
+KDE 6.8.3
+'tested' on Arch Linux and Fedora
