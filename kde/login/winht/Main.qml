@@ -8,8 +8,11 @@ import QtQuick.Effects
  * bottom right, as on WinHT's lock screen.
  *
  * SDDM loads this for every screen and gives it `sddm`, `userModel`,
- * `sessionModel`, `keyboard`, `config` and `primaryScreen`. Only the main
- * screen asks for the password; the others show the picture.
+ * `sessionModel`, `keyboard`, `config` and `primaryScreen`. Every screen can
+ * sign in: the sign-in screen comes up where the click or key is, and the others
+ * go back to the clock. SDDM sets `primaryScreen` only once, when it makes each
+ * screen's window, and screens often come up one by one and change which is the
+ * main one, so then no screen, or the wrong one, would have the password box.
  */
 Rectangle {
     id: root
@@ -57,6 +60,21 @@ Rectangle {
         checking = true;
         message = "";
         sddm.login(name, password, session);
+    }
+
+    // Only the screen in use shows the sign-in screen. A short wait, so that a
+    // window that only loses the keyboard for a moment keeps it.
+    Connections {
+        target: root.Window.window
+        function onActiveChanged() {
+            if (root.Window.active) leave.stop();
+            else leave.restart();
+        }
+    }
+    Timer {
+        id: leave
+        interval: 300
+        onTriggered: if (!root.Window.active) root.hide()
     }
 
     Connections {
@@ -130,8 +148,9 @@ Rectangle {
     MouseArea {
         anchors.fill: parent
         hoverEnabled: true
-        enabled: primaryScreen
         onPressed: {
+            // Keys then come to this screen.
+            root.Window.window?.requestActivate();
             if (power.visible || sessions.visible) { power.close(); sessions.close(); }
             else root.show();
             signIn.takeFocus();
@@ -153,7 +172,6 @@ Rectangle {
     SignIn {
         id: signIn
         screen: root
-        visible: primaryScreen
         anchors.horizontalCenter: parent.horizontalCenter
         // The middle of the picture, name and box is 41.7% down. The on-screen
         // keyboard takes the bottom of the screen.
@@ -168,7 +186,7 @@ Rectangle {
     Column {
         id: list
         z: 2
-        visible: primaryScreen && root.shown && userModel.count > 1
+        visible: root.shown && userModel.count > 1
         anchors { left: parent.left; leftMargin: 16; bottom: parent.bottom; bottomMargin: 16 }
         spacing: 2
         Repeater {
@@ -228,7 +246,7 @@ Rectangle {
     Row {
         id: corner
         z: 2
-        visible: primaryScreen && root.shown
+        visible: root.shown
         anchors { right: parent.right; rightMargin: 20; bottom: parent.bottom; bottomMargin: 18 }
 
         CornerButton {
@@ -277,7 +295,6 @@ Rectangle {
     Loader {
         id: onScreen
         z: 4
-        visible: primaryScreen
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         source: Qt.platform.pluginName.includes("wayland") ? "OnScreenKeyboardWayland.qml" : "OnScreenKeyboard.qml"
     }
