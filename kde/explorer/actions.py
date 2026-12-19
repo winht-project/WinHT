@@ -9,9 +9,11 @@ import configparser
 import glob
 import os
 import shutil
+import threading
+import time
 from urllib.parse import quote
 
-from PySide6.QtCore import Property, QFile, QMimeData, QObject, QProcess, QStandardPaths, QUrl, Signal, Slot
+from PySide6.QtCore import Property, QFile, QMimeData, QObject, QProcess, QStandardPaths, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 
 HOME = os.path.expanduser('~')
@@ -142,11 +144,146 @@ def erase(path):
     return True
 
 
+def tree_size(path):
+    """Bytes in a file or folder, and the newest file in it, as (bytes, mtime, path)."""
+    try:
+        info = os.lstat(path)
+    except OSError:
+        return 0, 0, None
+    if not os.path.isdir(path) or os.path.islink(path):
+        return info.st_size, info.st_mtime_ns, path
+    total, newest = 0, (0, None)
+    for here, _folders, files in os.walk(path):
+        for name in files:
+            try:
+                item = os.lstat(os.path.join(here, name))
+            except OSError:
+                continue
+            total += item.st_size
+            newest = max(newest, (item.st_mtime_ns, os.path.join(here, name)), key=lambda pair: pair[0])
+    return total, newest[0], newest[1]
+
+
+def size_text(count):
+    for unit in ('bytes', 'KB', 'MB', 'GB'):
+        if count < 1024 or unit == 'GB':
+            return f'{count:.0f} bytes' if unit == 'bytes' else f'{count:.1f} {unit}'
+        count /= 1024
+
+
+def time_text(seconds):
+    seconds = max(1, round(seconds))
+    if seconds < 60:
+        return f'{seconds} second{"s" if seconds != 1 else ""}'
+    minutes, seconds = divmod(seconds, 60)
+    if minutes < 60:
+        return f'{minutes} minute{"s" if minutes != 1 else ""} {seconds} second{"s" if seconds != 1 else ""}'
+    hours, minutes = divmod(minutes, 60)
+    return f'{hours} hour{"s" if hours != 1 else ""} {minutes} minute{"s" if minutes != 1 else ""}'
+
+
+class Progress(QObject):
+    """How far a copy or move has got, for the progress window.
+
+    kioclient does the work and says nothing about it, so this measures what has
+    reached the destination and compares it with the size of what is being copied.
+    The bar is for everything together, not for one file.
+    """
+    changed = Signal()
+    finished = Signal()
+    cancelled = Signal()
+
+    def __init__(self, parent, kind, pairs):
+        super().__init__(parent)
+        self.kind, self.pairs = kind, pairs
+        self.file = os.path.basename(pairs[0][0]) if pairs else ''
+        self.total = None  # until counted
+        self.done = 0
+        self.rate = 0.0
+        self.last = (time.monotonic(), 0)
+        self.stop = threading.Event()
+        self.state = {}
+        threading.Thread(target=self.measure, daemon=True).start()
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.tick)
+        self.timer.start(400)
+
+    def measure(self):
+        state = {'total': sum(tree_size(source)[0] for source, _ in self.pairs)}
+        self.state = state
+        while not self.stop.wait(0.3):
+            done, newest = 0, (0, None)
+            for _source, target in self.pairs:
+                size, stamp, path = tree_size(target)
+                done += size
+                newest = max(newest, (stamp, path), key=lambda pair: pair[0])
+            self.state = {**state, 'done': done, 'file': newest[1]}
+
+    def tick(self):
+        state = self.state
+        if 'total' not in state:
+            return
+        self.total = state['total']
+        if 'done' not in state:
+            return
+        now = time.monotonic()
+        then, before = self.last
+        done = min(state['done'], self.total)
+        if now - then >= 1:
+            speed = (done - before) / (now - then)
+            self.rate = speed if not self.rate else self.rate * 0.7 + speed * 0.3
+            self.last = (now, done)
+        self.done = done
+        if state.get('file') and os.path.isfile(state['file']) and not os.path.islink(state['file']):
+            self.file = os.path.basename(state['file'])
+        self.changed.emit()
+
+    def end(self):
+        self.stop.set()
+        self.timer.stop()
+        self.finished.emit()
+
+    @Slot()
+    def cancel(self):
+        self.cancelled.emit()
+
+    def get_fraction(self):
+        return min(1.0, self.done / self.total) if self.total else 0.0
+
+    def get_speed(self):
+        return f'{size_text(self.rate)}/s' if self.rate else 'Calculating...'
+
+    def get_remaining(self):
+        if not self.total or not self.rate:
+            return 'Calculating...'
+        return f'About {time_text((self.total - self.done) / self.rate)}'
+
+    def get_title(self):
+        percent = int(self.get_fraction() * 100)
+        return f'{percent}% complete'
+
+    def get_heading(self):
+        names = [os.path.basename(source) for source, _ in self.pairs]
+        where = os.path.basename(os.path.dirname(self.pairs[0][1])) or '/' if self.pairs else ''
+        what = f'{len(names)} items' if len(names) > 1 else names[0]
+        return f'{"Moving" if self.kind == "move" else "Copying"} {what} to {where}'
+
+    name = Property(str, lambda self: self.file, notify=changed)
+    fraction = Property(float, get_fraction, notify=changed)
+    speed = Property(str, get_speed, notify=changed)
+    remaining = Property(str, get_remaining, notify=changed)
+    title = Property(str, get_title, notify=changed)
+    heading = Property(str, get_heading, constant=True)
+    sizes = Property(str, lambda self: f'{size_text(self.done)} of {size_text(self.total)}' if self.total else '', notify=changed)
+
+
 class Actions(QObject):
     said = Signal(str)
     changed = Signal()
     # A folder to look at again, and what to select in it.
     touched = Signal(str, list)
+    # A copy or move that is taking a while, for the progress window.
+    copying = Signal(QObject)
 
     def __init__(self, parent):
         super().__init__(parent)
@@ -233,11 +370,17 @@ class Actions(QObject):
     def run(self, kind, paths, target, pairs, folder):
         job = QProcess(self)
         self.jobs.add(job)
+        # Only worth a window if it is still going after a moment.
+        progress = Progress(self, kind, [pair for pair in pairs if os.path.lexists(pair[0])])
+        QTimer.singleShot(700, lambda: self.copying.emit(progress) if job in self.jobs and progress.pairs else None)
+        progress.cancelled.connect(job.kill)
 
         def finished(code=0, status=None):
             if job not in self.jobs:
                 return
             self.jobs.discard(job)
+            progress.end()
+            progress.deleteLater()
             good = code == 0 and job.error() != QProcess.ProcessError.FailedToStart
             if kind == 'move':
                 done = [pair for pair in pairs if os.path.lexists(pair[1]) and not os.path.lexists(pair[0])]
