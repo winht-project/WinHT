@@ -25,7 +25,7 @@ for folder in ('winht-shared', 'shared'):
         sys.path.append(str(HERE.parent / folder))
 sys.dont_write_bytecode = True
 
-from PySide6.QtCore import Property, QObject, Signal, Slot  # noqa: E402
+from PySide6.QtCore import Property, QEvent, QObject, QPointF, Qt, Signal, Slot  # noqa: E402
 from PySide6.QtGui import QColor, QFont, QFontDatabase, QGuiApplication, QIcon, QPalette  # noqa: E402
 from PySide6.QtQml import QQmlApplicationEngine  # noqa: E402
 from PySide6.QtQuick import QQuickWindow  # noqa: E402
@@ -91,6 +91,58 @@ def run(*command):
 
 def dbus_tool():
     return next((tool for tool in ('qdbus-qt6', 'qdbus6', '/usr/lib/qt6/bin/qdbus', 'qdbus') if shutil.which(tool)), None)
+
+
+class WheelBoost(QObject):
+    """Makes a mouse wheel scroll further.
+
+    Qt Quick moves a scroll area only a few pixels for each wheel step, however the
+    desktop's scroll speed is set, which is slow next to other programs. A wheel
+    sends many small steps to a notch (120 units of angle in all), so each one is
+    handled here instead: the scroll area under the pointer is moved by its share
+    of STEP pixels. Touchpads, which report their own distances in phases, and
+    anything with no scroll area under it, are left to Qt.
+    """
+    STEP = 120
+
+    def scrollers(self, window, position):
+        """The scroll areas under a point, the innermost first.
+
+        Every item is searched, not just the one on top: a transparent frame or
+        an invisible overlay can lie over the scroll area.
+        """
+        found = []
+
+        def search(item, x, y, depth):
+            for child in item.childItems():
+                if not child.isVisible():
+                    continue
+                here = child.mapFromItem(item, QPointF(x, y))
+                if child.inherits('QQuickFlickable'):
+                    if not child.contains(here):
+                        continue
+                    found.append((depth, child))
+                search(child, here.x(), here.y(), depth + 1)
+
+        search(window.contentItem(), position.x(), position.y(), 0)
+        return [area for depth, area in sorted(found, key=lambda each: -each[0])]
+
+    def eventFilter(self, watched, event):
+        if event.type() != QEvent.Type.Wheel or not isinstance(watched, QQuickWindow):
+            return False
+        angle = event.angleDelta().y()
+        if event.phase() != Qt.ScrollPhase.NoScrollPhase or angle == 0:
+            return False
+        for area in self.scrollers(watched, event.position()):
+            top = area.property('originY')
+            most = top + area.property('contentHeight') - area.property('height')
+            here = area.property('contentY')
+            to = max(top, min(most, here - angle * self.STEP / 120))
+            if most > top and to != here and area.property('interactive'):
+                area.setProperty('contentY', to)
+                event.accept()
+                return True
+        return False
 
 
 class App(QObject):
@@ -282,6 +334,8 @@ def main():
     QQuickWindow.setTextRenderType(QQuickWindow.TextRenderType.NativeTextRendering)
     app = QGuiApplication(sys.argv)
     app.setWindowIcon(QIcon.fromTheme('preferences-system'))
+    boost = WheelBoost(app)
+    app.installEventFilter(boost)
     shared = Settings(app)
     backend = App(shared, sys.argv[1] if len(sys.argv) > 1 else 'home')
     engine = QQmlApplicationEngine()
