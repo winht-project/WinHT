@@ -41,7 +41,11 @@ Window {
             }
         }
     }
-    Connections { target: app.explorer.actions; function onSaid(words) { app.say(words); } }
+    Connections {
+        target: app.explorer.actions
+        function onSaid(words) { app.say(words); }
+        function onCopying(job) { app.openDialog("ProgressWindow.qml", {job: job}); }
+    }
     Timer { id: quiet; interval: 6000; onTriggered: app.note = "" }
 
     width: 1116; height: 672

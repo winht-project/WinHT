@@ -1159,6 +1159,11 @@ class Mouse(QObject):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.state = {}
+        self.pending = {}
+        self.writes = []
+        self.saving = threading.Lock()
+        self.settle = QTimer(self, singleShot=True, interval=400)
+        self.settle.timeout.connect(self.flush)
         self.read()
 
     def pointers(self, touchpad):
@@ -1181,11 +1186,33 @@ class Mouse(QObject):
     info = Property('QVariantMap', lambda self: self.state, notify=changed)
 
     def apply(self, touchpad, name, value):
-        for device in self.pointers(touchpad):
-            device.setProperty(name, value)
-            group = f'Libinput/{device.property("vendor")}/{device.property("product")}/{device.property("name")}'
-            threading.Thread(target=write_config, args=('kcminputrc', group, self.KEYS[name], value), daemon=True).start()
+        # A slider reports every step of a drag. KWin saves kcminputrc itself on
+        # each change, so changes made in quick succession would race with it (and
+        # with our own write) and crash it. Only the last value is applied, once
+        # the pointer has stopped for a moment.
+        self.pending[(touchpad, name)] = value
+        self.settle.start()
+
+    def flush(self):
+        pending, self.pending = self.pending, {}
+        for (touchpad, name), value in pending.items():
+            for device in self.pointers(touchpad):
+                device.setProperty(name, value)
+                group = f'Libinput/{device.property("vendor")}/{device.property("product")}/{device.property("name")}'
+                self.writes.append(('kcminputrc', group, self.KEYS[name], value))
         self.read()
+        # Written one after another, after KWin is done with the file, and without
+        # --notify: KWin has just been told directly.
+        threading.Thread(target=self.save, daemon=True).start()
+
+    def save(self):
+        with self.saving:
+            while self.writes:
+                file, group, key, value = self.writes.pop(0)
+                arguments = ['kwriteconfig6', '--file', file]
+                for part in group.split('/'):
+                    arguments += ['--group', part]
+                run(*arguments, '--key', key, str(value).lower() if isinstance(value, bool) else str(value))
 
     @Slot(bool)
     def setLeftHanded(self, on):
