@@ -13,6 +13,7 @@ ListView {
     boundsBehavior: Flickable.StopAtBounds
     // Keeps every row loaded, so the arrow keys can reach them.
     cacheBuffer: 20000
+    WheelScroll { view: list }
     Controls.ScrollBar.vertical: ScrollLine {
         policy: list.interactive && size < 1 ? Controls.ScrollBar.AsNeeded : Controls.ScrollBar.AlwaysOff
     }

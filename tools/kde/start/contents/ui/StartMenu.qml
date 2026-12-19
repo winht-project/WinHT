@@ -370,6 +370,7 @@ FocusScope {
             boundsBehavior: Flickable.StopAtBounds
             contentHeight: everything.y + everything.height + 24
             Controls.ScrollBar.vertical: ScrollLine {}
+            WheelScroll { view: home }
 
             Heading {
                 y: 22
